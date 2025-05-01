@@ -64,6 +64,17 @@ h1.index{
   align-items: center;
 }
 
+.photo-frame-main {
+  width: 480px;
+  background: white;
+  padding: 5px;
+  border: 8px solid white;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .photo-content {
   background: var(--salmon);
   padding: 15px;
