@@ -1,0 +1,94 @@
+/* Tokens de la figura, en la tinta del sitio (carbón cálido) y con brasa como único acento. */
+.iso.booth {
+  --anatomy-page: #141a1c;
+  --anatomy-card: #171e21;
+  --anatomy-text: #b9b1aa;
+  --anatomy-strong: #f6efe8;
+  --anatomy-muted: #8a8580;
+  --anatomy-paper: #171e21;
+  --anatomy-face: #1f282b;
+  --anatomy-top: #212a2e;
+  --anatomy-shade-0: #12181a;
+  --anatomy-shade-1: #151b1e;
+  --anatomy-shade-2: #181f22;
+  --anatomy-shade-3: #1b2326;
+  --anatomy-lit-top: #3a2a24;
+  --anatomy-lit-shade: #2a201c;
+  --anatomy-hi: #e9e1d9;
+  --anatomy-mid: #737b7e;
+  --anatomy-lo: #485155;
+  --anatomy-faint: #2c3639;
+  --anatomy-lit: #ff8a5c;
+  --anatomy-halo: #070a0b;
+  --anatomy-dot: #f6efe8;
+
+  --booth-glass: #0b0f10;
+  --booth-ui: #f6efe8;
+  --booth-ember: #ff8a5c;
+  --booth-ember-hot: #ffd9a0;
+  --booth-flash: #fff1d6;
+  --booth-paper: #efe6dc;
+  --booth-paper-side: #cfc4b8;
+}
+
+.booth .iso-plate { background: var(--anatomy-card); }
+
+/* Pantalla */
+.booth .booth-glass { fill: var(--booth-glass); }
+.booth .booth-bezel { fill: #101517; }
+.booth .booth-dark { fill: #090c0d; }
+.booth .booth-well { fill: #0e1214; }
+.booth .booth-scan { fill: none; stroke: #ffffff; stroke-opacity: 0.035; stroke-width: 0.6; }
+.booth .booth-people { fill: #2a3337; }
+.booth .booth-ui { fill: none; stroke: var(--booth-ui); stroke-opacity: 0.55; stroke-width: 0.7; stroke-linecap: round; }
+.booth .booth-rec { fill: var(--booth-ember); animation: booth-blink 1.4s steps(2, jump-none) infinite; }
+.booth .booth-digit { fill: var(--booth-ember-hot); font-family: var(--font-display, Georgia, serif); }
+.booth .booth-small { fill: var(--booth-ui); fill-opacity: 0.7; font-family: var(--anatomy-mono); letter-spacing: 0.08em; }
+.booth .booth-track { fill: #ffffff; fill-opacity: 0.08; }
+.booth .booth-bar { fill: var(--booth-ember); }
+.booth .booth-dot { fill: none; stroke: var(--booth-ui); stroke-opacity: 0.45; stroke-width: 0.5; }
+.booth .booth-dot[data-on] { fill: var(--booth-ember); stroke: var(--booth-ember); stroke-opacity: 1; }
+.booth .booth-flash { fill: #fff6ea; }
+
+/* Flash: difusores y charco de luz cálido */
+.booth .booth-diffuser { fill: #1c2427; }
+.booth .booth-glow { fill: var(--booth-flash); }
+.booth .booth-pool { fill: var(--booth-flash); filter: blur(12px); mix-blend-mode: screen; }
+.booth .booth-iris { fill: #0d1416; }
+.booth .booth-pupil { fill: #050708; }
+
+/* La tira: papel fotográfico, el único objeto claro */
+.booth .booth-paper > .iso-top { fill: var(--booth-paper); }
+.booth .booth-paper > .iso-shade { fill: var(--booth-paper-side); }
+.booth .booth-paper > .iso-fill { fill: var(--booth-paper); }
+.booth .booth-paper > .iso-edge { stroke: #a99d90; }
+.booth .booth-photo { fill: #3b2b28; }
+
+/* Botón */
+.booth [data-part="cap"] { cursor: pointer; }
+.booth .booth-stage { position: relative; outline: none; touch-action: pan-y; }
+.booth .booth-stage:focus-visible { outline: 1px solid var(--anatomy-muted); outline-offset: 6px; border-radius: 12px; }
+
+@keyframes booth-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .booth .booth-rec { animation: none; }
+}
+
+/* Marco al estilo del sitio */
+.booth .iso-figure { margin: 0; }
+.booth .iso-plate {
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(246, 239, 232, 0.05),
+    0 0 0 1px rgba(246, 239, 232, 0.07),
+    0 40px 80px -40px rgba(8, 12, 14, 0.9);
+}
+.booth .iso-plate-corner { font-family: var(--font-sans, ui-sans-serif); }
+.booth .iso-plate-corner[data-corner="readout"] { color: var(--booth-ember); font-variant-numeric: tabular-nums; }
+.booth .iso-legend { margin-top: 18px; color: var(--anatomy-text); }
+.booth .booth-stage { cursor: pointer; }
+.booth .booth-stage svg { display: block; width: 100%; height: auto; }
+
+/* Cuarto inflable: marca del fondo en tinta de fuego y tira LED */
+.booth .booth-brand .iso-face-text { fill: url(#booth-fire); font-family: var(--font-display, Georgia, serif); letter-spacing: 0.01em; font-style: italic; }
+.booth .booth-ledbar { fill: #2a3236; }

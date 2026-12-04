@@ -1,23 +1,21 @@
 import { useEffect } from "react";
-import Head from "next/head";
 
+const SCRIPT_SRC = "https://apps.elfsight.com/p/platform.js";
+
+/** Feed de Instagram (Elfsight). Carga el script una sola vez. */
 export default function InstagramPreview() {
     useEffect(() => {
+        if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
         const script = document.createElement("script");
-        script.src = "https://apps.elfsight.com/p/platform.js";
+        script.src = SCRIPT_SRC;
         script.async = true;
         script.defer = true;
         document.body.appendChild(script);
     }, []);
 
     return (
-        <>
-            <Head>
-                <title>Instagram Preview | Bloombooth</title>
-            </Head>
-            <div className="flex">
-                <div className="elfsight-app-10da69e9-3c4c-48c8-b773-d11d0e2bc4b8"></div>
-            </div>
-        </>
+        <div className="flex min-h-[24rem] w-full justify-center [&>div]:w-full [&>div]:max-w-3xl">
+            <div className="elfsight-app-10da69e9-3c4c-48c8-b773-d11d0e2bc4b8" data-elfsight-app-lazy />
+        </div>
     );
 }

@@ -4,44 +4,26 @@ import { Carousel } from "./Carousel";
 
 import { useFrame } from "@react-three/fiber";
 import { Depth, LayerMaterial, Noise } from "lamina";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
 
 const BG_SPEED = 0.3;
 
-const getRandomColor = () => {
-    const letters = "0123456789ABCDEF";
-    return `#${Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * 16)]).join("")}`;
-};
-
 const Background = () => {
-    const ref = useRef(null);
-    const [colorA, setColorA] = useState(getRandomColor());
-
+    const ref = useRef<THREE.Mesh>(null!);
 
     useFrame((_state, delta) => {
-        // @ts-ignore
-        ref.current.rotation.x = // @ts-ignore
-            ref.current.rotation.y = // @ts-ignore
-                ref.current.rotation.z +=
-                    delta * BG_SPEED;
+        const r = ref.current.rotation;
+        r.x = r.y = r.z += delta * BG_SPEED;
     });
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setColorA(getRandomColor());
-        }, 5000); // Cambia el color cada 5 segundos
-
-        return () => clearInterval(interval);
-    }, []);
 
     return (
         <mesh scale={100} ref={ref}>
             <sphereGeometry args={[1, 64, 64]} />
             <LayerMaterial side={THREE.BackSide}>
                 <Depth
-                    colorA={colorA}
-                    colorB="#3f494d"
+                    colorA="#ff847c"
+                    colorB="#2c373c"
                     alpha={1}
                     mode="normal"
                     near={130}
@@ -56,7 +38,13 @@ const Background = () => {
 export const Experience = () => {
     return (
         <>
-            <OrbitControls />
+            {/* Sin zoom ni paneo: así la rueda del mouse sigue haciendo scroll en la página */}
+            <OrbitControls
+                enableZoom={false}
+                enablePan={false}
+                minPolarAngle={Math.PI / 4}
+                maxPolarAngle={Math.PI / 2.1}
+            />
 
             <ambientLight intensity={0.9} />
             <directionalLight position={[0, 20, 20]} intensity={1} />

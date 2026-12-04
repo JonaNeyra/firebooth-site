@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "next-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/jonaneyra/Documents/bloombooth/site/bloombooth-site", "run", "dev"],
+      "cwd": "/Users/jonaneyra/Documents/bloombooth/site/bloombooth-site",
+      "port": 3000
+    }
+  ]
+}

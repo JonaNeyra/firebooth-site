@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "booth": "node scripts/booth/build.mjs"
   },
   "dependencies": {
     "@react-spring/three": "^9.7.5",
