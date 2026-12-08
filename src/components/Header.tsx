@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import Image from "next/image";
 import { PiList, PiX } from "react-icons/pi";
 import { navLinks, site, socials } from "@/lib/site";
 
@@ -25,6 +26,9 @@ export default function Header() {
         return () => window.removeEventListener("keydown", onKey);
     }, [isOpen]);
 
+    // Arriba de la página el isologo luce grande; al bajar (o con el menú abierto) se compacta
+    const compact = scrolled || isOpen;
+
     return (
         <header
             className={`sticky top-0 z-header transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
@@ -33,11 +37,27 @@ export default function Header() {
                     : "bg-transparent"
             }`}
         >
-            <div className="container-page flex h-16 items-center justify-between sm:h-20">
-                <Link href="/" className="group flex items-baseline gap-1.5" aria-label="FireBooth, inicio">
-                    <span className="font-display text-2xl tracking-tight text-cream sm:text-[1.7rem]">
-                        <span className="fire-ink">Fire</span>Booth
-                    </span>
+            <div
+                className={`container-page flex items-center justify-between transition-[height] duration-300 ${
+                    compact ? "h-16 sm:h-20" : "h-24 sm:h-28"
+                }`}
+            >
+                <Link
+                    href="/"
+                    className="group flex items-center transition-opacity duration-300 hover:opacity-80"
+                    aria-label="FireBooth, inicio"
+                >
+                    <Image
+                        src="/brand/firebooth-isologo-oscuro.svg"
+                        alt="FireBooth"
+                        width={362}
+                        height={306}
+                        priority
+                        unoptimized
+                        className={`w-auto transition-[height] duration-300 ${
+                            compact ? "h-14 sm:h-[4.5rem]" : "h-20 sm:h-24"
+                        }`}
+                    />
                 </Link>
 
                 <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">

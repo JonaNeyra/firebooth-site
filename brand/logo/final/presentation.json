@@ -1,0 +1,31 @@
+{
+  "brand": "FireBooth",
+  "tagline": "Cabina fotográfica inflable para eventos",
+  "brief": "Cabina fotográfica inflable tipo cuarto para bodas, XV años y fiestas: tres fotos por sesión y tira impresa en el evento. El logo une fuego y fotografía en un isologo elegante con un toque gótico.",
+  "adjectives": ["cálido", "festivo", "elegante", "con carácter"],
+  "criteria": "Isologo que agrupe flama y nombre, flama solo en contorno, lente de cámara detallado en lugar de las dos o, letra recta con detalle gótico.",
+  "industry": "event",
+  "nav": ["Paquetes", "Contacto", "Reservar"],
+  "brand_color": "#FF6A2B",
+  "greyscale": false,
+  "designer": "FireBooth",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "FireB◉th · Al viento",
+      "symbol": "web/firebooth-lente-square.svg",
+      "lockup": "firebooth-isologo.svg",
+      "symbol_on_tile": "web/firebooth-lente-white.svg",
+      "lockup_on_dark": "firebooth-isologo-oscuro.svg",
+      "tile_color": "#141A1C",
+      "idea": "Una flama de tres brazos en contorno rodea el nombre; un lente de cámara ocupa las dos o.",
+      "rationale": [
+        "Fuego + fotografía en una sola pieza: se lee FireBooth y se ve una cámara",
+        "Grenze Gotisch: letra recta y cuadrada con quiebres de pluma, elegante para bodas y XV",
+        "El lente solo funciona como ícono, favicon y sello a cualquier tamaño"
+      ]
+    }
+  ],
+  "recommendation": "Isologo final aprobado. Usar el lente solo cuando el espacio sea menor a 120 px de ancho.",
+  "next_steps": ["Aplicar el logo en el sitio (encabezado, favicon)", "Plantilla de la tira impresa con el logo", "Letrero para la cabina inflable"]
+}

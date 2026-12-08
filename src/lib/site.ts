@@ -38,11 +38,11 @@ export const socials: { label: string; handle: string; href: string; icon: IconT
 ];
 
 export const packages = [
-    { hours: 1, price: 2500, guests: "50 – 100" },
-    { hours: 2, price: 3200, guests: "100 – 150" },
-    { hours: 3, price: 4200, guests: "150 – 200" },
+    { hours: 1, price: 2700, guests: "50 – 100" },
+    { hours: 2, price: 3600, guests: "100 – 150" },
+    { hours: 3, price: 4400, guests: "150 – 200" },
     { hours: 4, price: 5200, guests: "200 – 250" },
-    { hours: 5, price: 5800, guests: "200 – 250" },
+    { hours: 5, price: 5900, guests: "200 – 250" },
 ];
 
 export const included = [

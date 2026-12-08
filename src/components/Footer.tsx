@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { navLinks, site, socials } from "@/lib/site";
 
@@ -6,9 +7,14 @@ export default function Footer() {
         <footer className="mt-24 border-t border-cream/[0.07] sm:mt-32">
             <div className="container-page grid gap-12 py-14 sm:grid-cols-[1.4fr_1fr_1fr] sm:py-16">
                 <div>
-                    <p className="font-display text-3xl text-cream">
-                        <span className="fire-ink">Fire</span>Booth
-                    </p>
+                    <Image
+                        src="/brand/firebooth-isologo-oscuro.svg"
+                        alt="FireBooth"
+                        width={362}
+                        height={306}
+                        unoptimized
+                        className="h-32 w-auto"
+                    />
                     <p className="mt-3 max-w-xs text-sm leading-relaxed text-cream-muted">{site.description}</p>
                 </div>
 
