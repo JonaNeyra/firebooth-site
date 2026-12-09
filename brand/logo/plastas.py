@@ -1,7 +1,8 @@
 """Isologo con plastas (versión 3) y una sola distancia GAP en todo el dibujo:
   · entre las plastas y el contorno de la flama,
   · entre las plastas y las letras (las plastas rodean la silueta de cada letra),
-  · entre los extremos del contorno y las letras.
+  · entre los extremos del contorno y las letras,
+  · entre la base curva y lo de abajo de las letras y el lente.
 
 Todo se calcula en el espacio del SVG final con campos de distancia.
 python3 brand/logo/plastas.py   → brand/logo/concepts/n-plastas*.svg
@@ -17,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from matplotlib.image import imread
 from matplotlib.path import Path as MPath
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, gaussian_filter1d, maximum_filter1d
 from skimage.measure import find_contours
 
 with contextlib.redirect_stdout(io.StringIO()):
@@ -105,29 +106,19 @@ def keep(p):
     return dist_text[i, j] > GAP + HALF
 
 
-# Base recta: la flama se corta con una línea horizontal a GAP por debajo de lo más bajo de las letras
-Y_BASE = float(ys[text].max()) + GAP + HALF + 0.75
-
-
-def clip_below(pts, y0):
-    """Recorta el polígono cerrado a y ≤ y0; el tramo nuevo es la línea recta de la base."""
-    out = []
-    for k, cur in enumerate(pts):
-        prev = pts[k - 1]
-        cin, pin = cur[1] <= y0, prev[1] <= y0
-        if cin != pin:
-            t = (y0 - prev[1]) / (cur[1] - prev[1])
-            hit = (prev[0] + (cur[0] - prev[0]) * t, y0)
-            if pin:  # sale por la base: empieza la recta
-                out.append(hit)
-            else:   # vuelve a entrar: rellena la recta con puntos para poder cortarla si hiciera falta
-                x_from = out[-1][0]
-                for m in range(1, 40):
-                    out.append((x_from + (hit[0] - x_from) * m / 40, y0))
-                out.append(hit)
-        if cin:
-            out.append(cur)
-    return out
+# Base curva: bajo las letras y el lente, el contorno las rodea a GAP (borde del trazo).
+D_BASE = GAP + HALF + 0.75  # centro del trazo (+ margen de redondeo)
+cols = np.where(text.any(axis=0))[0]
+ybot = np.interp(np.arange(nx), cols, vy + np.array([np.where(text[:, j])[0].max() for j in cols]) * RES)
+lower = ys > ybot[None, :]
+# Por columna, el punto más bajo que aún queda a menos de D_BASE de una letra: la curva mínima.
+# Se suaviza hacia afuera (máximo deslizante + gauss) para no seguir cada remate, sin subir de la mínima.
+near = lower & (dist_text < D_BASE)
+yc = np.where(near.any(axis=0), vy + (ny - 1 - np.argmax(near[::-1], axis=0)) * RES, ybot)
+W_PX = 14
+ycs = np.maximum(gaussian_filter1d(maximum_filter1d(yc, int(W_PX / RES)), (W_PX / 3) / RES), yc)
+sdf_flame = np.where(inside, distance_transform_edt(inside), -distance_transform_edt(~inside)) * RES
+field = np.minimum(sdf_flame, np.where(lower, ycs[None, :] - ys, np.inf))
 
 
 def runs_of(pts, keep):
@@ -147,17 +138,17 @@ def runs_of(pts, keep):
     return "".join("M" + "L".join("%.2f %.2f" % p for p in r) for r in runs if len(r) > 1)
 
 
-flame_poly = clip_below(flame_pts, Y_BASE)
+flame_poly = [(vx + x * RES, vy + y * RES) for y, x in max(find_contours(field, 0.0), key=len)[::2]]
 flame_d = runs_of(flame_poly, keep)
 
-# Lienzo nuevo: termina en la base recta
-F.FY1 = Y_BASE + HALF
+# Lienzo nuevo: termina en lo más bajo de la base curva
+F.FY1 = max(p[1] for p in flame_poly) + HALF
 x_min = min(min(p[0] for p in flame_poly), F.G["x0"]) - HALF
 x_max = max(max(p[0] for p in flame_poly), F.G["xe"]) + HALF
 y_min = min(p[1] for p in flame_poly) - HALF
 M = 12
 VB2 = f"{x_min - M:.1f} {y_min - M:.1f} {x_max - x_min + 2 * M:.1f} {F.FY1 - y_min + 2 * M:.1f}"
-print("viewBox", VB2, "base", round(Y_BASE, 1))
+print("viewBox", VB2)
 paint = "".join(f'<path fill="{c}" d="{d_of(p)}"/>' for c, p in layers if p)
 
 OUT = I.B.OUT
@@ -178,6 +169,10 @@ for color, polys in layers:
     i = np.clip(((pts[:, 1] - vy) / RES).round().astype(int), 0, ny - 1)
     j = np.clip(((pts[:, 0] - vx) / RES).round().astype(int), 0, nx - 1)
     print(color, "piezas", len(polys), "sep. mín. letras %.2f contorno %.2f" % (dist_text[i, j].min(), dist_edge[i, j].min()))
+_kept = np.array([p for p in flame_poly if keep(p)])
+_i = np.clip(((_kept[:, 1] - vy) / RES).round().astype(int), 0, ny - 1)
+_j = np.clip(((_kept[:, 0] - vx) / RES).round().astype(int), 0, nx - 1)
+print("contorno: sep. mín. del borde del trazo a letras %.2f" % (dist_text[_i, _j].min() - HALF))
 
 # ── Artes finales: el kit usa esta versión ──
 FINAL = Path(__file__).parent / "final"
