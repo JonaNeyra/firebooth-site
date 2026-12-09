@@ -1,6 +1,6 @@
 # FireBooth · Guía de uso del logo
 
-**Idea:** una flama de tres brazos en contorno rodea el nombre y termina en una base recta bajo las letras. Por dentro lleva tres plastas en capas, que son el fuego como lo vemos: brasa roja, naranja y núcleo dorado. Un lente de cámara ocupa el lugar de las dos o, así que se lee *FireB◉th*: fuego y fotografía en una sola pieza.
+**Idea:** una flama de tres brazos en contorno rodea el nombre y termina en una base curva que rodea la parte de abajo de las letras y del lente. Por dentro lleva tres plastas en capas, que son el fuego como lo vemos: brasa roja, naranja y núcleo dorado. Un lente de cámara ocupa el lugar de las dos o, así que se lee *FireB◉th*: fuego y fotografía en una sola pieza.
 
 **Una sola distancia:** las plastas, el contorno y la base guardan la misma separación entre sí y con las letras (6.5 unidades del dibujo).
 
@@ -15,6 +15,7 @@
 | Lente chico | `firebooth-lente-chico.svg` | De 16 a 48 px: favicon y avatares pequeños |
 | Una tinta (sin plastas) | `variantes/*-black`, `*-white`, `*-mono-ff6a2b` | Grabado, vinil, sellos, bordado, impresión a un color |
 | Íconos web | `web/` | favicon.ico, apple-touch-icon, íconos PWA y `head-snippet.html` |
+| Redes sociales | `redes/` | Perfil 1080×1080 y portada 1640×624 sobre carbón, logo en blanco: solo contorno, plastas en blanco o plastas a color |
 
 ## Color
 
@@ -28,7 +29,7 @@
 
 - El contorno de la flama lleva degradado: rojo brasa en las puntas y oro en la base. Sobre fondo oscuro se usa una versión más luminosa del mismo degradado.
 - Las plastas son tintas planas, de afuera hacia adentro: Brasa `#E8322B`, Fuego `#FF6A2B` y Oro `#FFB347`.
-- Las plastas solo existen a color. En las versiones a una tinta, la flama queda en contorno con la misma base recta.
+- Las plastas solo existen a color. En las versiones a una tinta, la flama queda en contorno con la misma base curva.
 - La versión naranja a una tinta (`#FF6A2B`) va sobre fondos oscuros. Sobre crema o blanco tiene poco contraste para tamaños chicos.
 - Para CMYK o Pantone, pide a la imprenta la equivalencia de los HEX y aprueba una prueba de color, sobre todo del naranja.
 
@@ -59,4 +60,4 @@
 
 - La flama está hecha con trazos (`stroke`) de 6 unidades. Para corte de vinil o grabado láser, conviértela a contornos (en Illustrator: *Objeto › Expandir*; en Inkscape: *Trayecto › Trazo a trayecto*).
 - Antes de registrarlo, recomiendo una búsqueda profesional de marca: bases del IMPI y búsqueda inversa de imágenes.
-- Los archivos se regeneran en este orden: `python3 brand/logo/final.py` y luego `python3 brand/logo/plastas.py`. El segundo agrega las plastas, la base recta y el corte del contorno.
+- Los archivos se regeneran en este orden: `python3 brand/logo/final.py` y luego `python3 brand/logo/plastas.py`. El segundo agrega las plastas, la base curva y el corte del contorno. Las imágenes de redes salen de `python3 brand/logo/redes.py`.
