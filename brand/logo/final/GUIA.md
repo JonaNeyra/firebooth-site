@@ -15,6 +15,7 @@
 | Lente chico | `firebooth-lente-chico.svg` | De 16 a 48 px: favicon y avatares pequeños |
 | Una tinta (sin plastas) | `variantes/*-black`, `*-white`, `*-mono-ff6a2b` | Grabado, vinil, sellos, bordado, impresión a un color |
 | Íconos web | `web/` | favicon.ico, apple-touch-icon, íconos PWA y `head-snippet.html` |
+| Para Illustrator | `illustrator/` | PDF y SVG vectoriales con pocos nodos, para editar o mandar a imprenta (se generan con `python3 brand/logo/illustrator.py`) |
 | Redes sociales | `redes/` | Perfil 1080×1080 y portada 1640×624 sobre carbón, logo en blanco: solo contorno, plastas en blanco o plastas a color |
 
 ## Color
